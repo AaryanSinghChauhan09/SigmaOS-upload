@@ -1,0 +1,54 @@
+---
+name: sigmaos-debian-mint-parity
+description: Debian trixie and Linux Mint parity rules for SigmaOS-upload (system, Rust).
+---
+
+# SigmaOS-upload — Debian & Linux Mint Parity Skill
+
+Apply this skill when aligning `SigmaOS-upload` (`Init System & Service Supervision`) with Debian `trixie` and Linux Mint (`LMDE`/`Wilma`) engineering quality while preserving strict SigmaOS identity.
+
+## 1. Domain Parity Benchmarks (Internal Reference Only)
+
+- **Debian Benchmark:** Debian `systemd` / `sysvinit` / Devuan `openrc`/`runit` unit separation and `policy-rc.d` discipline
+- **Linux Mint Benchmark:** Linux Mint desktop session service readiness, non-blocking startup, and clear service diagnostics
+- **Contract:** `provides`: `file-upload`, `share-links`, `provider-abstraction` · `depends_on`: none
+
+## 2. Debian-Derived Engineering Practices
+
+- **Debian Policy & `debhelper` sequencing:** keep build/install steps ordered and idempotent — configure → build → check → install → binary — so any stage can be re-run safely (inspired by `dh` sequencer guarantees).
+- **`debian/rules`-style fail-fast:** validate inputs (package names, versions, paths, architectures) before any mutation; reject `..` traversal, absolute-path escapes, and malformed version strings up front.
+- **Maintainer-script safety:** any install/remove/upgrade hook logic must be idempotent, tolerate re-entry, and never leave the system half-configured — model `postinst`/`prerm`/`postrm` failure semantics (`set -e`, explicit `exit 0` on missing state).
+- **`dpkg` field semantics:** honor `Depends`/`Pre-Depends`/`Recommends`/`Suggests`/`Enhances` distinctions and `Provides`/`Replaces`/`Breaks`/`Conflicts`/`Essential` semantics when declaring component relationships in `COMPONENT.toml` `[contract]`.
+- **Epoch & version discipline:** compare versions with epoch:upstream-revision semantics; never treat `1.0-1` and `1.0` as equal; reject non-debian-policy version strings.
+- **`watch`/`uscan` upstream tracking:** record upstream project + version-check URL in the manifest/wiki so point-release parity sweeps are repeatable.
+- **Quilt-style patch hygiene:** keep local changes as minimal, reviewable, revertible patches with clear rationale — never vendor silently diverged upstream code without attribution notes.
+- **`lintian`-class static checks:** run the repo's linter/formatter/clippy-equivalent and treat warnings as release blockers, matching `lintian`'s zero-warning release gate (`--pedantic`-class strictness for release candidates).
+- **Diversion & conffile awareness:** respect admin-edited config files (conffiles, diversions) — tools must merge/prompt rather than clobber local modifications.
+- **Reproducible builds:** honor `SOURCE_DATE_EPOCH`; normalize timestamps, ownership, and file ordering in any generated artifact (debian `reproducible-builds` + `.buildinfo`/diffoscope conventions).
+- **`debootstrap`/`mmdebstrap` bootstrap discipline:** any image/rootfs assembly must start from a pinned, signed base and verify checksums/signatures before layering components — never assemble from unverified tarballs.
+- **Local archive hygiene (`apt-ftparchive`/`reprepro`/`dpkg-scanpackages`):** generated package indexes must be deterministic, sorted, and regenerated after every artifact change; never hand-edit `Packages`/`Release` indices.
+- **`debconf` preseeding:** noninteractive installs must accept `DEBIAN_FRONTEND=noninteractive` + debconf-set-selections-style defaults; never block on interactive prompts in automation paths.
+- **`ucf`/`dpkg-divert`/`dpkg-statoverride` semantics:** when a component ships files that may be admin-modified or shadowed, model the conffile/diversion/statoverride lifecycle explicitly instead of blind overwrite.
+- **`deborphan`/`debfoster` dependency hygiene:** declared dependencies must be minimal and justified; document why each `depends_on` entry is required (Depends vs Recommends vs Suggests).
+- **`apt-listchanges`/`apt-listbugs` upgrade-review discipline:** user-visible behavior changes must be summarized in `CHANGELOG.md`/`NEWS` before release, matching Debian's changelog-driven upgrade review flow.
+- **`debdiff`/`dpkg-vendor` point-release review:** when tracking an upstream reference, diff point releases and record intentional deviations; silent drift is a defect.
+- **`debhelper` compat-level pinning:** build/packaging glue must declare an explicit compat level and use only the `dh_*` sequence commands appropriate to it — no implicit latest-compat assumptions.
+
+## 3. Packaging, FHS & Identity Rules
+
+- Keep unit mechanism separate from policy; avoid PID-1 lock-in and test cyclic dependency rejection.
+- Follow Debian Policy / `usrmerge` FHS paths (`/usr/bin`, `/usr/lib`, `/etc/sigmaos`) and support `SOURCE_DATE_EPOCH` for reproducible builds.
+- Use `deb822` `.sources` with `signed-by=` keyrings (never `apt-key`) and pin `trixie` (never floating `stable`).
+- **SigmaOS Identity Only:** Never emit external distro or upstream project names in shipped code, CLI `--help`/`--version`, UI, `README.md`, `STATUS.md`, or `wiki/Home.md` (internal parity docs/skills may reference benchmarks).
+- Keep `COMPONENT.toml` and `tools-sigmaos.sh` synchronized with `SigmaOS/COMPONENTS.toml`.
+
+## 4. Programming Principles → Concrete Checks
+
+- **SRP/Modularity:** one module = one reason to change; split parsing, policy, and I/O into separate units.
+- **Fail-fast:** return typed errors (`thiserror`/`Result`) at boundaries; never swallow errors or `unwrap()` in library paths.
+- **Secure defaults & least privilege:** default-deny, minimal file modes (0600/0640), no world-writable state.
+- **Atomic ops:** write temp-file + fsync + rename for state mutations; no partial writes on crash.
+- **Race-free/deadlock-free:** avoid shared mutable state; document lock ordering where locks are unavoidable.
+- **Defensive programming:** validate all external input; assume malformed data, missing files, and hostile paths.
+- **Reproducibility:** deterministic output for identical input + `SOURCE_DATE_EPOCH`; no wall-clock or hashmap-order leakage.
+- **SemVer discipline:** `COMPONENT.toml` version moves only on contract-visible change; document breaking changes.
