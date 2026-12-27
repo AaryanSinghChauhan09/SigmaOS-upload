@@ -14,5 +14,4 @@ depends_on = []
 [maturity]
 status = "Beta"
 test_evidence = "12 tests via stub-curl SIGMAOS_CURL (argv record + canned responses); dry-run/info/providers e2e verified; clippy -D warnings clean"
-test_evidence = "Compiles and passes AAA unit tests"
 next_milestone = "upload.conf provider prefs; more providers (pixeldrain/tmpfiles); sha256 in result"
