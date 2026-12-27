@@ -1,17 +1,18 @@
 [component]
-name = "upload"
+name = "SigmaOS-upload"
 tier = 2
-stability = "scaffold"
+stability = "beta"
 language = "rust"
 license = "GPL-3.0-or-later"
 description = "File upload / share service client"
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["file-upload", "share-links", "provider-abstraction"]
 depends_on = []
 
 [maturity]
-status = "Scaffold"
+status = "Beta"
+test_evidence = "12 tests via stub-curl SIGMAOS_CURL (argv record + canned responses); dry-run/info/providers e2e verified; clippy -D warnings clean"
 test_evidence = "Compiles and passes AAA unit tests"
-next_milestone = "Hardware and runtime integration"
+next_milestone = "upload.conf provider prefs; more providers (pixeldrain/tmpfiles); sha256 in result"

@@ -1,18 +1,22 @@
 [package]
-name = "upload"
+name = "sigmaos_upload"
 version = "0.1.0"
 edition = "2021"
 rust-version = "1.75"
 authors = ["SigmaOS Contributors"]
-description = "SigmaOS component: upload"
-repository = "https://github.com/AaryanSinghChauhan09/upload"
+description = "File upload / share service client for SigmaOS"
+repository = "https://github.com/AaryanSinghChauhan09/SigmaOS-upload"
 license = "GPL-3.0-or-later"
 keywords = ["sigmaos", "os", "systems"]
 categories = ["os"]
 publish = false
 
+[[bin]]
+name = "sigmaos-upload"
+path = "src/main.rs"
+
 [lib]
-name = "upload_lib"
+name = "sigmaos_upload_lib"
 path = "src/lib.rs"
 crate-type = ["rlib"]
 
