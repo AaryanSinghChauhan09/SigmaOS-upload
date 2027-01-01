@@ -89,7 +89,7 @@ Section: utils
 Priority: optional
 Depends: libc6
 Description: File upload / share service client for SigmaOS
- File upload / share service client for SigmaOS
+ SigmaOS component: File upload / share service client for SigmaOS
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
