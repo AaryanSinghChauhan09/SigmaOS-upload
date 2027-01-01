@@ -1,0 +1,9 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: sigmaos-upload
+Upstream-Contact: SigmaOS Contributors <sigmaos@users.noreply.github.com>
+Source: https://github.com/AaryanSinghChauhan09/SigmaOS-upload
+
+Files: *
+Copyright: 2026 SigmaOS Contributors
+License: GPL-3.0-or-later
+License-Reference: /usr/share/common-licenses/GPL-3
