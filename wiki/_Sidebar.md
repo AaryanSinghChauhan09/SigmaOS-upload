@@ -1,6 +1,7 @@
 ## SigmaOS-upload
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-upload — Development Plan
 - [upload_Wiki](upload_Wiki.md) — SigmaOS-upload Component Wiki
 
 ## Fleet
