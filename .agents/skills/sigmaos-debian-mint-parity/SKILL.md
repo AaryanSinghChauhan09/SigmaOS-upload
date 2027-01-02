@@ -33,12 +33,19 @@ Apply this skill when aligning `SigmaOS-upload` (`Init System & Service Supervis
 - **`apt-listchanges`/`apt-listbugs` upgrade-review discipline:** user-visible behavior changes must be summarized in `CHANGELOG.md`/`NEWS` before release, matching Debian's changelog-driven upgrade review flow.
 - **`debdiff`/`dpkg-vendor` point-release review:** when tracking an upstream reference, diff point releases and record intentional deviations; silent drift is a defect.
 - **`debhelper` compat-level pinning:** build/packaging glue must declare an explicit compat level and use only the `dh_*` sequence commands appropriate to it — no implicit latest-compat assumptions.
+- **`dpkg-architecture` multiarch discipline:** parameterize host/build/target triplets (`x86_64-linux-gnu`, `aarch64-linux-gnu`) and install paths (`/usr/lib/<triplet>`) cleanly instead of hardcoding `amd64` or `/usr/lib64`.
+- **`policy-rc.d` & `deb-systemd-helper` init-freedom:** decouple service enablement/policy from PID-1 mechanism; honor `policy-rc.d` and support `systemd`, `OpenRC`, `runit`, and `s6` contracts.
+- **`dpkg-trigger` deferred hook batching:** coalesce repeated post-install updates (icon caches, MIME DB, initramfs, ldconfig) into idempotent triggers rather than running N times per transaction.
+- **`apt-pinning` & `needrestart` upgrade safety:** honor explicit suite/pocket priorities (`trixie` vs `trixie-sigmaos`) and signal reboot-required / service-restart state atomically after upgrades.
+- **`debsums` & `dpkg-statoverride` integrity:** verify installed file checksums and preserve explicit admin permission overrides across upgrades.
+- **`DEBIAN-GAPS.md` & `verify-deb-policy.sh` gap tracking:** maintain `DEBIAN-GAPS.md` (via `SigmaOS/scripts/generate_debian_gaps_md.py`) and verify built `.deb` packages against `SigmaOS-pkgs-deb/tests/verify-deb-policy.sh` (control fields, DEP-5 `copyright`, compressed changelogs/manpages, and `DEBIAN/conffiles`).
 
 ## 3. Packaging, FHS & Identity Rules
 
 - Keep unit mechanism separate from policy; avoid PID-1 lock-in and test cyclic dependency rejection.
 - Follow Debian Policy / `usrmerge` FHS paths (`/usr/bin`, `/usr/lib`, `/etc/sigmaos`) and support `SOURCE_DATE_EPOCH` for reproducible builds.
 - Use `deb822` `.sources` with `signed-by=` keyrings (never `apt-key`) and pin `trixie` (never floating `stable`).
+- **Overlay `.deb` contract:** components that ship binaries must provide `debian/changelog` + `debian/copyright` (DEP-5) + `scripts/build-deb.sh` (`--output=DIR`, `--debug`; version from first `debian/changelog` stanza; payload under `/usr/bin` + `/usr/share/doc/<pkg>/`; `Depends: libc6` minimum) and register in `SigmaOS-pkgs-deb/tests/smoke-debs.sh`. Payload binaries MUST be `sigmaos-`-prefixed — never the upstream tool name (file-collision with real Debian packages; precedent: `sigmaos-devscripts` rename). Full contract: `sigmaos-pkgs-deb-maintenance` skill.
 - **SigmaOS Identity Only:** Never emit external distro or upstream project names in shipped code, CLI `--help`/`--version`, UI, `README.md`, `STATUS.md`, or `wiki/Home.md` (internal parity docs/skills may reference benchmarks).
 - Keep `COMPONENT.toml` and `tools-sigmaos.sh` synchronized with `SigmaOS/COMPONENTS.toml`.
 
@@ -52,3 +59,7 @@ Apply this skill when aligning `SigmaOS-upload` (`Init System & Service Supervis
 - **Defensive programming:** validate all external input; assume malformed data, missing files, and hostile paths.
 - **Reproducibility:** deterministic output for identical input + `SOURCE_DATE_EPOCH`; no wall-clock or hashmap-order leakage.
 - **SemVer discipline:** `COMPONENT.toml` version moves only on contract-visible change; document breaking changes.
+- **GRASP & Coupling:** assign responsibilities to the Information Expert/Creator/Controller; enforce Low Coupling, High Cohesion, and Law of Demeter (no train-wreck chaining across internals).
+- **Mechanism vs. Policy & CQS:** separate mechanism (execution/I/O) from policy (config/rules), and keep Queries side-effect-free (CQS/CQRS).
+- **Systems & Power of Ten:** bound all loops, queues, and allocations; check every return value; prefer Zero-Copy slicing, Locality of Reference, Mechanical Sympathy, and Priority Inversion Avoidance.
+- **Evolution & Simplicity:** apply Gall's Law (grow complex systems from working simple ones), Rule of Three (extract on 3rd duplication), and Composition over Configuration.
