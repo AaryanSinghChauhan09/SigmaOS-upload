@@ -1,3 +1,5 @@
+#![forbid(unsafe_code)]
+
 //! SigmaOS-upload — CLI entry point.
 //!
 //! Commands:
