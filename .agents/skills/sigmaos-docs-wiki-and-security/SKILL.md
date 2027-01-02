@@ -31,6 +31,7 @@ Apply this skill when updating documentation, manifests, or CI/workflow files in
 - **Single `main` Branch:** commit directly to `main` (or merge & delete feature branches after tests pass); rolling-release model (no stale tags/releases).
 - **Origin-Leak Audit:** ensure `README.md`, `STATUS.md`, and `wiki/Home.md` contain SigmaOS-native descriptions only; upstream project names may appear only in internal parity/benchmark docs.
 - **Supply-chain awareness:** pin dependency versions, prefer versions published >7 days, and record provenance for vendored/generated artifacts.
+- **Linux & BSD least-privilege posture:** drop unnecessary capabilities, prefer `nftables` default-deny + AppArmor/seccomp confinement, and document any required privileges in `README.md` and `DEBIAN-GAPS.md`.
 
 ## 4. Programming Principles → Review Checklist
 

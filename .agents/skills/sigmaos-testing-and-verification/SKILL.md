@@ -32,6 +32,8 @@ Apply this skill before finalizing any code, config, or script change in `SigmaO
 - **`piuparts` upgrade-path coverage:** when a package format exists, test upgrade over a previous version (conffile prompts, maintainer-script transitions), not just fresh installs.
 - **`sbuild` arch/repro matrix mindset:** record which architectures/feature-flags the verification covers; flag untested combinations honestly in `STATUS.md` rather than implying full coverage.
 - **`debci`-style regression gating:** a change that breaks a previously-green check must fail loudly in CI with the failing command and fixture named — no silent skips.
+- **GNU coreutils differential & signal checks:** test `SIGPIPE`/`EPIPE` clean exits, `--` end-of-options, binary/non-UTF-8 paths, and `LC_ALL=C` vs `UTF-8` locale behavior.
+- **Linux namespace & sandbox isolation:** verify tools degrade gracefully without root, respect `XDG_*` / `NO_COLOR` / `TMPDIR`, and leave no stray temp files.
 
 ## 4. Programming Principles → Testable Checks
 
