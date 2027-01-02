@@ -12,5 +12,5 @@
 
 ## Debian / Mint track
 
-- [Debian-Edition-And-Packaging-Guide](https://github.com/AaryanSinghChauhan09/SigmaOS.wiki/wiki/Debian-Edition-And-Packaging-Guide)
-- [Coming-From-Debian](https://github.com/AaryanSinghChauhan09/SigmaOS.wiki/wiki/Coming-From-Debian)
+- [Debian-Edition-And-Packaging-Guide](https://github.com/AaryanSinghChauhan09/SigmaOS/wiki/Debian-Edition-And-Packaging-Guide)
+- [Coming-From-Debian](https://github.com/AaryanSinghChauhan09/SigmaOS/wiki/Coming-From-Debian)
